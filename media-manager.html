@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Manager & Video Creator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1 class="logo">Media Manager</h1>
+            <p class="tagline">Create a love slideshow video from your photos</p>
+            <a href="index.html" class="btn-no" style="margin-left:12px">Back to Story</a>
+        </div>
+    </header>
+
+    <main style="max-width:1100px; margin:30px auto; padding:20px;">
+        <section class="media-manager" id="media-manager">
+            <h2 class="timeline-title">Media Manager & Video Creator</h2>
+            <p style="text-align:center; color:#d0d0d0; margin-bottom:12px">Upload up to 15 photos total. Two slots will be left empty for adding files for your custom video.</p>
+            <div class="slots">
+                <div class="slot" data-slot="0">
+                    <h3>Slot 1 (Preloaded)</h3>
+                    <div class="slot-inputs">
+                        <input type="file" accept="image/*" multiple data-slot-input="0">
+                    </div>
+                    <div class="slot-preview" id="preview-0"></div>
+                </div>
+
+                <div class="slot" data-slot="1">
+                    <h3>Slot 2 (Preloaded)</h3>
+                    <div class="slot-inputs">
+                        <input type="file" accept="image/*" multiple data-slot-input="1">
+                    </div>
+                    <div class="slot-preview" id="preview-1"></div>
+                </div>
+
+                <div class="slot" data-slot="2">
+                    <h3>Slot 3 (Empty for your files)</h3>
+                    <div class="slot-inputs">
+                        <input type="file" accept="image/*" multiple data-slot-input="2">
+                    </div>
+                    <div class="slot-preview" id="preview-2"></div>
+                </div>
+
+                <div class="slot" data-slot="3">
+                    <h3>Slot 4 (Empty for your files)</h3>
+                    <div class="slot-inputs">
+                        <input type="file" accept="image/*" multiple data-slot-input="3">
+                    </div>
+                    <div class="slot-preview" id="preview-3"></div>
+                </div>
+            </div>
+
+            <div class="manager-controls">
+                <label>Duration per photo (seconds): <input type="number" id="perDuration" value="2" min="1" max="10"></label>
+                <label style="margin-left:12px">Background audio: <input id="audioInput" type="file" accept="audio/*"></label>
+                <button id="createVideoBtn" class="btn-start">Create Video</button>
+                <button id="clearAllBtn" class="btn-no">Clear All</button>
+                <div id="totalCount" style="color:#ffb3ba; margin-top:8px">Total photos: 0 / 15</div>
+                <div id="downloadArea" style="margin-top:12px"></div>
+            </div>
+
+            <div class="video-preview">
+                <canvas id="slideshowCanvas" width="1280" height="720" style="display:none"></canvas>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // list of preloaded images from your images folder
+        var PRELOADED_IMAGES = [
+            'images/whatsapp_image_2026-02-14_at_122716_am.jpeg',
+            'images/whatsapp_image_2026-02-14_at_122716_am_1.jpeg',
+            'images/whatsapp_image_2026-02-14_at_122716_am_2.jpeg',
+            'images/whatsapp_image_2026-02-14_at_122716_am_3.jpeg',
+            'images/whatsapp_image_2026-02-14_at_122716_am_4.jpeg',
+            'images/whatsapp_image_2026-02-14_at_122716_am_5.jpeg',
+            'images/whatsapp_image_2026-02-14_at_122716_am_6.jpeg',
+            'images/whatsapp_image_2026-02-14_at_122716_am_7.jpeg',
+            'images/whatsapp_image_2026-02-14_at_122716_am_8.jpeg',
+            'images/whatsapp_image_2026-02-14_at_122716_am_9.jpeg',
+            'images/whatsapp_image_2026-02-14_at_122716_am_10.jpeg',
+            'images/whatsapp_image_2026-02-14_at_122716_am_11.jpeg',
+            'images/whatsapp_image_2026-02-14_at_122716_am_12.jpeg',
+            'images/whatsapp_image_2026-02-14_at_122716_am_13.jpeg',
+            'images/whatsapp_image_2026-02-14_at_122716_am_14.jpeg'
+        ];
+    </script>
+    <script src="manager.js"></script>
+</body>
+</html>

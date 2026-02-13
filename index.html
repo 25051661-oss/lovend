@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Story - 4 Years Together</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Envelope Overlay: displays first as a gift envelope that opens to reveal the message -->
+    <div id="envelopeOverlay" class="envelope-overlay" role="dialog" aria-modal="true">
+        <div class="envelope" id="envelope">
+            <div class="flap" id="envelopeFlap" title="Open your gift"> 
+                <div class="heart">💌</div>
+            </div>
+            <div class="body">
+                <div class="letter" id="letter">
+                    <h2>For My Love</h2>
+                    <p>Happy Birthday & Valentine's Day — Open this little gift to see a surprise from me.</p>
+                    <button id="enterSiteBtn" class="btn-start">Open Gift</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Netflix-style Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="logo">❤️ OUR LOVE STORY</h1>
+            <p class="tagline">A 4-Year Journey of Love & Memories</p>
+            <button id="openIntroBtn" class="btn-start" style="margin-left:12px">Play Intro</button>
+        </div>
+    </header>
+
+    <!-- Netflix-style Intro Overlay -->
+    <div id="netflixIntro" class="netflix-intro" aria-hidden="true">
+        <div class="netflix-center">
+            <div class="netflix-word">COMMITMENT</div>
+            <div class="netflix-word small">ND US</div>
+        </div>
+        <audio id="introAudio" src="audio/intro.mp3" preload="auto"></audio>
+    </div>
+
+    <script>
+    // Intro control: show Netflix-style intro when page loads or on button click
+    (function(){
+        const intro = document.getElementById('netflixIntro');
+        const btn = document.getElementById('openIntroBtn');
+        const audio = document.getElementById('introAudio');
+        function playIntro(){
+            if (!intro) return;
+            // ensure intro is above envelope overlay when triggered
+            intro.style.zIndex = '30001';
+            intro.classList.add('show');
+            intro.setAttribute('aria-hidden','false');
+            // try autoplay audio (may be blocked); if blocked, ignore
+            if (audio){
+                audio.currentTime = 0;
+                const p = audio.play();
+                if (p && p.catch) p.catch(()=>{});
+            }
+            setTimeout(()=>{ intro.classList.remove('show'); intro.setAttribute('aria-hidden','true'); if (audio) audio.pause(); }, 3200);
+        }
+        // expose globally so other scripts can trigger after envelope opens
+        window.playIntro = playIntro;
+
+        // play on load only when envelope overlay is NOT present
+        window.addEventListener('load', ()=>{
+            if (!document.getElementById('envelopeOverlay')) setTimeout(playIntro, 600);
+        });
+        if (btn) btn.addEventListener('click', playIntro);
+    })();
+    </script>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Happy Valentine's Day & Birthday, My Love!</h2>
+            <p>February 14th - The day I celebrate both your existence and our beautiful love story</p>
+            <button class="btn-start" onclick="document.querySelector('.timeline').scrollIntoView({behavior: 'smooth'})">
+                Explore Our Story
+            </button>
+        </div>
+    </section>
+
+    <!-- Media Manager + Video Export -->
+    <!-- Media Manager has moved — open it separately -->
+    <section style="text-align:center; padding:30px;">
+        <a href="media-manager.html" class="btn-start">Open Media Manager & Video Creator</a>
+    </section>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline">
+        <h2 class="timeline-title">Our Journey Together</h2>
+        
+        <!-- Year 1 -->
+        <div class="timeline-item">
+            <div class="timeline-marker">
+                <div class="year">2022</div>
+                <div class="dot"></div>
+            </div>
+            <div class="timeline-content">
+                <h3>Year 1: When Everything Began ✨</h3>
+                <p>The moment we met, I knew my life would never be the same. Every day with you is a new adventure, filled with laughter, love, and endless possibilities.</p>
+                <div class="media-grid">
+                    <div class="media-item">
+                            <img src="images/whatsapp_image_2026-02-14_at_122716_am_4.jpeg" alt="Year 1 Memory 1" class="timeline-media">
+                        <p class="media-caption">Our First Day</p>
+                    </div>
+                    <div class="media-item">
+                        <img src="images/whatsapp_image_2026-02-14_at_122716_am_5.jpeg" alt="Year 1 Memory 2" class="timeline-media">
+                        <p class="media-caption">Beautiful Moments</p>
+                    </div>
+                </div>
+                <!-- video removed -->
+            </div>
+        </div>
+
+        <!-- Year 2 -->
+        <div class="timeline-item">
+            <div class="timeline-marker">
+                <div class="year">2023</div>
+                <div class="dot"></div>
+            </div>
+            <div class="timeline-content">
+                <h3>Year 2: Growing Stronger 💕</h3>
+                <p>With every passing season, my love for you only grows deeper. We've shared countless memories, created inside jokes, and built a bond that's unbreakable.</p>
+                <div class="media-grid">
+                    <div class="media-item">
+                        <img src="images/whatsapp_image_2026-02-14_at_122716_am_6.jpeg" alt="Year 2 Memory 1" class="timeline-media">
+                        <p class="media-caption">Adventures Together</p>
+                    </div>
+                    <div class="media-item">
+                        <img src="images/whatsapp_image_2026-02-14_at_122716_am_7.jpeg" alt="Year 2 Memory 2" class="timeline-media">
+                        <p class="media-caption">Happy Moments</p>
+                    </div>
+                </div>
+                <!-- video removed -->
+            </div>
+        </div>
+
+        <!-- Year 3 -->
+        <div class="timeline-item">
+            <div class="timeline-marker">
+                <div class="year">2024</div>
+                <div class="dot"></div>
+            </div>
+            <div class="timeline-content">
+                <h3>Year 3: Deeper Love 💖</h3>
+                <p>You are my greatest blessing. Every smile, every hug, every moment with you reminds me why you are my forever. You make my heart skip a beat every single day.</p>
+                <div class="media-grid">
+                    <div class="media-item">
+                        <img src="images/whatsapp_image_2026-02-14_at_122716_am.jpeg" alt="Year 3 Memory 1" class="timeline-media">
+                        <p class="media-caption">Special Moments</p>
+                    </div>
+                    <div class="media-item">
+                        <img src="images/whatsapp_image_2026-02-14_at_122716_am_1.jpeg" alt="Year 3 Memory 2" class="timeline-media">
+                        <p class="media-caption">Love & Laughter</p>
+                    </div>
+                </div>
+                <!-- video removed -->
+            </div>
+        </div>
+
+        <!-- Year 4 -->
+        <div class="timeline-item">
+            <div class="timeline-marker">
+                <div class="year">2025</div>
+                <div class="dot"></div>
+            </div>
+            <div class="timeline-content">
+                <h3>Year 4: Forever Starts Now 💍</h3>
+                <p>These four years with you have been the happiest of my life. Every memory we've created, every dream we've shared, every challenge we've overcome together has led us to this perfect moment.</p>
+                <div class="media-grid">
+                    <div class="media-item">
+                        <img src="images/whatsapp_image_2026-02-14_at_122716_am_2.jpeg" alt="Year 4 Memory 1" class="timeline-media">
+                        <p class="media-caption">Our Beautiful Life</p>
+                    </div>
+                    <div class="media-item">
+                        <img src="images/whatsapp_image_2026-02-14_at_122716_am_3.jpeg" alt="Year 4 Memory 2" class="timeline-media">
+                        <p class="media-caption">Together Forever</p>
+                    </div>
+                </div>
+                <!-- video removed -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Proposal Section -->
+    <section class="proposal">
+        <div class="proposal-content">
+            <div class="proposal-message">
+                <h2>My Love,</h2>
+                <p class="proposal-text">
+                    Every day with you is a blessing. Your smile lights up my darkest days, 
+                    your laugh is my favorite song, and your love is my greatest treasure.
+                </p>
+                <p class="proposal-text">
+                    I want to spend the rest of my life making you as happy as you make me. 
+                    I want to hold your hand through every adventure, every challenge, and every beautiful moment yet to come.
+                </p>
+                <p class="proposal-text big-text">
+                    WILL YOU BE MY FOREVER VALENTINE ?
+                </p>
+                <div class="ring-box">💍</div>
+                <div class="confetti" id="confetti"></div>
+            </div>
+            <button class="btn-yes" onclick="acceptProposal(this)">YES! 💕</button>
+            <button id="noBtn" class="btn-no no-floating">No</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Forever Yours ❤️ | Made with love on Valentine's Day 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
